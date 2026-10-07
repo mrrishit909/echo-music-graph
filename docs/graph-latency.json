@@ -1,0 +1,7 @@
+{
+ "calls": 200,
+ "p50Ms": 1.1,
+ "p95Ms": 1.6,
+ "p99Ms": 7.9,
+ "note": "in-process inject, Postgres 16 in Docker on the same machine, recursive CTE over track_relationships"
+}

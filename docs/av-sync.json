@@ -1,0 +1,10 @@
+{
+ "note": "headless Chrome, Metal GPU, Apple silicon; 20 s of one preview; lag = visual pulse time minus the audible time of the nearest true kick (getOutputTimestamp)",
+ "pulses": 81,
+ "onKick": 18,
+ "medianLagMs": -7.7,
+ "p95AbsLagMs": 51.2,
+ "outputLatencyMs": 26.7,
+ "fps": 60,
+ "frameP95Ms": 17.8
+}
