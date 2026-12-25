@@ -1,6 +1,9 @@
 // Realistic failures that recover: the preview service goes down mid-play; the catalogue is briefly unavailable; the GPU context is lost.
 import { expect, test } from "@playwright/test";
 import { ready, state } from "./helpers.ts";
+// Chrome on the Linux CI runner sometimes crashes the tab ("This page couldn't load") right after a WebGL context is
+// lost on purpose; the app's own handler only flips a flag. On CI these tests get two retries and must still pass.
+test.describe.configure({ retries: process.env.CI ? 2 : 0 });
 
 test.use({ launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] } });
 
