@@ -5,6 +5,7 @@ import { ready, state } from "./helpers.ts";
 test.use({ reducedMotion: "reduce" });
 
 test("record, constellation, timeline, map", async ({ page }) => {
+  test.skip(process.platform !== "darwin", "Baselines are macOS renders: Linux CI substitutes other system fonts and draws WebGL with software GL, so a few percent of the pixels differ. Run this spec locally on macOS.");
   await ready(page);
   await page.waitForTimeout(800);
   await expect(page).toHaveScreenshot("record.png", { mask: [page.locator(".chapter p")] });

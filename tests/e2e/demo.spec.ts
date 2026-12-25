@@ -48,6 +48,7 @@ test("record spins into the graph, then search, play, lineage, timeline and map"
   await expect(page.getByText(/Breakline began in/)).toBeVisible();
 
   await expect.poll(() => page.url()).toContain("view=map");
+  await expect.poll(() => page.url()).toContain("year=2005"); // the link is rewritten every 400 ms, so wait for the last year set
   const link = page.url().replace("http://127.0.0.1:8489", "");
   await ready(page, link);
   await expect.poll(async () => (await state(page)).view).toBe("map");

@@ -154,6 +154,8 @@ rule to itself. Tests cover anonymous, viewer, curator, the wrong label's rights
 | API (8 suites, bodies validated against the published OpenAPI 3.1) | contract for every section 6 route; audio rights; fingerprint match by excerpt and by uploaded WAV (bad and over-long clips refused); queue: curator only, idempotent replay and 409, other tenant unaffected, RLS blocks WHERE-less reads and cross-tenant writes, audit chain valid; 503 outage, trace propagation, 429; graph-query benchmark |
 | Playwright (10) | section 17 walk with deep-link restore; reduced motion; keyboard only; preview outage → beat grid → recovery; catalogue outage → recovery; GPU context loss → list view → recovery; A/V sync under 50 ms; mobile without halo or labels; quick scan finds a listed original; visual baselines of the record, constellation, timeline and map |
 
+The visual baselines are macOS renders, so `tests/e2e/visual.spec.ts` runs on macOS only and skips on Linux CI, where other system fonts and software WebGL change a few percent of the pixels.
+
 ## Performance
 
 - 60 FPS on a real GPU, p95 frame 17.3 ms (headless Chrome with Metal, Apple silicon) while a preview plays.
